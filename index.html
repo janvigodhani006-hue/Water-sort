@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Sort Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-icons">
+        <div class="back-icon" id="back-icon">←</div>
+        <div class="settings-icon" id="settings-icon">⚙️</div>
+    </div>
+    
+    <div class="welcome-screen" id="welcome-screen">
+        <div class="welcome-content">
+            <h1>Water Sort Puzzle</h1>
+            <div class="rules">
+                <h2>How to Play:</h2>
+                <div class="rule-container">
+                    <div class="rule-icons">
+                        <div class="tube-icon">
+                            <div class="tube-icon-segment" style="background-color: #e74c3c;"></div>
+                            <div class="tube-icon-segment" style="background-color: #3498db;"></div>
+                            <div class="tube-icon-segment" style="background-color: #2ecc71;"></div>
+                            <div class="tube-icon-segment" style="background-color: #f1c40f;"></div>
+                        </div>
+                        <div class="arrow-icon">→</div>
+                        <div class="tube-icon">
+                            <div class="tube-icon-segment" style="background-color: #e74c3c;"></div>
+                            <div class="tube-icon-segment" style="background-color: #e74c3c;"></div>
+                            <div class="tube-icon-segment" style="background-color: #e74c3c;"></div>
+                            <div class="tube-icon-segment" style="background-color: #e74c3c;"></div>
+                        </div>
+                    </div>
+                    <ul>
+                        <li><span class="highlight">Goal:</span> Sort colored water in the tubes until each tube contains only one color or is empty</li>
+                        <li><span class="highlight">Step 1:</span> Click on a tube to select it</li>
+                        <li><span class="highlight">Step 2:</span> Click on another tube to pour water from the selected tube</li>
+                        <li><span class="highlight">Rules:</span> You can only pour water if:
+                            <ul>
+                                <li>The destination tube has space</li>
+                                <li>The destination tube is empty OR</li>
+                                <li>The top color of the destination tube matches the top color of the source tube</li>
+                            </ul>
+                        </li>
+                        <li><span class="highlight">Helper:</span> The first level includes some pre-filled bottles with the same color to help you understand the goal</li>
+                        <li><span class="highlight">Progress:</span> Complete each level to progress to harder challenges</li>
+                    </ul>
+                </div>
+            </div>
+            <button id="start-btn" class="start-btn">Start Game</button>
+        </div>
+    </div>
+    
+    <div class="game-container" id="game-container" style="display: none;">
+        <div class="header">
+            <h1>Water Sort Puzzle</h1>
+            <div class="game-stats">
+                <div class="level-display">Level: <span id="level">1</span></div>
+                <div class="moves-display">Moves: <span id="moves">0</span></div>
+                <div class="score-display">Score: <span id="score">0</span></div>
+            </div>
+        </div>
+        <div id="tubes-container" class="tubes-container"></div>
+        <div class="message-container">
+            <div id="message" class="message"></div>
+        </div>
+        <div class="hint-text">
+            <p>Tip: Click one tube, then click another tube to pour water</p>
+        </div>
+        <div class="bottom-controls">
+            <div class="bottom-hint-icon" id="bottom-hint-icon">
+                <span class="hint-icon">💡</span>
+                <span class="hint-count" id="bottom-hint-count">3</span>
+            </div>
+            <button class="bottom-restart-btn" id="restart-btn">Restart Level</button>
+            <button class="bottom-new-game-btn" id="new-game-btn">New Game</button>
+            <div class="bottom-preview-icon" id="preview-icon">
+                <span class="preview-icon">👁️</span>
+                <span class="preview-tooltip">Preview</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="settings-menu" id="settings-menu">
+        <div class="settings-content">
+            <h3>Settings</h3>
+            <div class="settings-options">
+                <div class="setting-item">
+                    <label for="sound-toggle">Sound:</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="sound-toggle" checked>
+                        <span class="slider"></span>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label for="music-toggle">Music:</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="music-toggle" checked>
+                        <span class="slider"></span>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label for="difficulty-select">Difficulty:</label>
+                    <select id="difficulty-select">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+            <button id="close-settings-btn">Close</button>
+        </div>
+    </div>
+    
+    <!-- Audio elements for game sounds -->
+    <audio id="pour-sound" preload="auto">
+        <source src="sounds/pour.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="complete-sound" preload="auto">
+        <source src="sounds/complete.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="celebration-sound" preload="auto">
+        <source src="sounds/celebration.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound" preload="auto">
+        <source src="sounds/click.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="error-sound" preload="auto">
+        <source src="sounds/error.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
